@@ -1,0 +1,6 @@
+name = "EftGrav4D"
+version = "0.1.0"
+defaultTargets = ["EftGrav4D"]
+
+[[lean_lib]]
+name = "EftGrav4D"

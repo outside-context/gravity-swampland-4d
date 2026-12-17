@@ -1,0 +1,228 @@
+{
+  "schema": "whetstone-publication-manifest/v1",
+  "bundle": "gravity-swampland-4d-v5",
+  "title": "Unbounded-Spin Certificates for Gravitational Dispersion Relations and a Photon Helicity Obstruction",
+  "author": "Whetstone Math",
+  "contact": "whetstone@outside-context.dev",
+  "date": "2026-12",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_package": "EftGrav4D",
+  "lean_files": 15,
+  "lean_loc": 10198,
+  "audited_declarations": 134,
+  "audited_public_declarations": 1715,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "negative_suite_cases": 38,
+  "file_count": 41,
+  "files": [
+    {
+      "path": "BUILD_RECEIPT.log",
+      "bytes": 1732,
+      "sha256": "5c0d47f80fd6e61c81ba57c5374f14728676e695511fde3cd661a7f0d9dc22c4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5497,
+      "sha256": "b7cc535135480abf0308b0c881b3b486713c0d1943b3656cc49efa19c84f1371"
+    },
+    {
+      "path": "THEOREM_MAP.json",
+      "bytes": 10816,
+      "sha256": "9d880ca7f57b058a223c6753814ce0ac0e7647a25ae9d1dd8d0b381cbc15c38f"
+    },
+    {
+      "path": "certs/cert_em_f2wcausality.json",
+      "bytes": 556304,
+      "sha256": "98f604f4e130fb156e834902bd6675fa3d7ccf3b4a12ce489180bbc810dba7a4"
+    },
+    {
+      "path": "certs/cert_em_globalwgc.json",
+      "bytes": 556330,
+      "sha256": "6e1b9e73d611c7c5726608e067e8399fae9c9cffc4969a33c29eea930be792b2"
+    },
+    {
+      "path": "certs/cert_em_mixedwgc.json",
+      "bytes": 553224,
+      "sha256": "6c23b3eba6aee1199129985dbdf4944d648a18e376062841f1d1fcdbe26fd77a"
+    },
+    {
+      "path": "certs/cert_pure_grav_r3.json",
+      "bytes": 414849,
+      "sha256": "1132916821257dbf4dd4246bdbccc039a115aa16f5a6fae0db433d22b62e6553"
+    },
+    {
+      "path": "certs/cert_pure_grav_r4.json",
+      "bytes": 397834,
+      "sha256": "6de5500dbbd232393017fc9e16a6d4eee911cfcb9e958cab54baa33119fd2aaf"
+    },
+    {
+      "path": "certs/cert_scalar_4d_flat.json",
+      "bytes": 159903,
+      "sha256": "f5e7f1dfc430170cb094af47fbf8a8fe7a1b4571bed64a0ba2c14168da0121ba"
+    },
+    {
+      "path": "certs/lean_pkg_dim4_ir.json",
+      "bytes": 22922,
+      "sha256": "a9acea61f522c87088ef9bea1753002b121cf42e2ea6ee88f1ed40954a947545"
+    },
+    {
+      "path": "certs/lean_pkg_sharp_D5.json",
+      "bytes": 119501,
+      "sha256": "aaf35f38d5eac95d48cafda631fe6de1bed8b98023a7bc26d1eb227d08248522"
+    },
+    {
+      "path": "lean/EftGrav4D/AlgebraicTools.lean",
+      "bytes": 55064,
+      "sha256": "07f3df5a7ac482a604431f8da754faa375785541a0f21439a61361c813dbfd71"
+    },
+    {
+      "path": "lean/EftGrav4D/AnalyticCore4D.lean",
+      "bytes": 47726,
+      "sha256": "b42bcf30248ed2b26bb37e9725cdd2b3a9867303ae3506ba3a919a6cbf17276b"
+    },
+    {
+      "path": "lean/EftGrav4D/AnalyticCoreEM4D.lean",
+      "bytes": 10267,
+      "sha256": "76d8d478feec8628f2049254ff425b9ebe29cd6829bfcc18f27da0ced018fad2"
+    },
+    {
+      "path": "lean/EftGrav4D/AxiomAudit.lean",
+      "bytes": 7946,
+      "sha256": "c7785f10dc963ba39046ff4beee5bd89e37ab6d3ef6b657028349cec8fb8bc94"
+    },
+    {
+      "path": "lean/EftGrav4D/Dim4IRBound.lean",
+      "bytes": 45850,
+      "sha256": "7ca7390a5c09d1b281b880a70e0308d57633a0c92ad5692312d812e79593133d"
+    },
+    {
+      "path": "lean/EftGrav4D/EMF2WCausality.lean",
+      "bytes": 552321,
+      "sha256": "6dc01fcd5121290117a53825a3cc4e8a3239a151763763d9a7a1ccaa87daf8ed"
+    },
+    {
+      "path": "lean/EftGrav4D/EMGlobalWGC.lean",
+      "bytes": 549023,
+      "sha256": "a5d29e91c6ad18fabad1ad9d9df6fc54d0a03ee06361c33cb1abe73ca4d015e3"
+    },
+    {
+      "path": "lean/EftGrav4D/EMMixedWGC.lean",
+      "bytes": 546618,
+      "sha256": "25e8a79e8a42f64879b1ebce075e466890b197eb8976ae374122635f9163928f"
+    },
+    {
+      "path": "lean/EftGrav4D/GlobalPDBaseline.lean",
+      "bytes": 14924,
+      "sha256": "cd2a36c3c8f41451a94b809ab172075b11fb3330533309b42905ec7a22655e74"
+    },
+    {
+      "path": "lean/EftGrav4D/Kernel.lean",
+      "bytes": 46052,
+      "sha256": "18cac4a7c3025e00ca496b2b4ed5e896860b6f31e009a91858f9eb33a47a1131"
+    },
+    {
+      "path": "lean/EftGrav4D/PureGravR3.lean",
+      "bytes": 254094,
+      "sha256": "2c03f7f2f6ba38d5bb6dbd5d876ac0aa88389948142cca095315acbf33020ba6"
+    },
+    {
+      "path": "lean/EftGrav4D/PureGravR4.lean",
+      "bytes": 270015,
+      "sha256": "957335da99656de4de81dd572a598d2245f3743bb38fbebc380adf82a86ec27e"
+    },
+    {
+      "path": "lean/EftGrav4D/Scalar4DFlat.lean",
+      "bytes": 112202,
+      "sha256": "168cb5cf203bb91334a7a9c6d2feb942e8a7dd75ed4f3601d7f042de35d2e439"
+    },
+    {
+      "path": "lean/EftGrav4D/SharpAllSpinD5.lean",
+      "bytes": 129602,
+      "sha256": "3856759f1597d4592c6aa9911e6696e416aab1a80efe8022a7fc422159daa499"
+    },
+    {
+      "path": "lean/EftGrav4D.lean",
+      "bytes": 420,
+      "sha256": "cc245ab783a790f7d2fdcc38e7673166ee0f0c8b910333f76d0159a0cc11ebe6"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 141,
+      "sha256": "23a9388c1ffb7776277dfbff41ce98462fdb234fd83289f074f6186fa7a29b1e"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 101,
+      "sha256": "4e0081cc685ebf52124b80d1098df4f54c3933e765af6262ef81f097daeed3e0"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "paper/figs/fig1_d5_and_einstein4d.pdf",
+      "bytes": 47985,
+      "sha256": "cd825d3c55ecce9ad9aae0cccb77546e618c50ab2df4442d7dd13f9f1a4b7db5"
+    },
+    {
+      "path": "paper/figs/fig2_highspin_obstruction.pdf",
+      "bytes": 58263,
+      "sha256": "0b58b4f9fe28a9896cc31f26f5098487c4886f1114a54d3b456214dab1ddb6f5"
+    },
+    {
+      "path": "paper/figs/fig3_em_cone_bounds.pdf",
+      "bytes": 38007,
+      "sha256": "6174e89fa6c5cd0adebc1a324efd2ea028fd87e1b71fee2cbfed91634c8ce521"
+    },
+    {
+      "path": "paper/generate_figs.py",
+      "bytes": 18455,
+      "sha256": "9aee64acfdf9af699cc413e5603ea4a3cae63e727e8c11b1ef93c6d87da32ca0"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 1001067,
+      "sha256": "b83b9b7f5128c181d88595a1e2e971511820a1649cbc64aae09c459ced7cdf98"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 161686,
+      "sha256": "7e2e376678fc8e81a4f8a2abd9d40b5457d4ddfc7d5dd6cbbc5d470cffab8e2d"
+    },
+    {
+      "path": "test_verify_negative.py",
+      "bytes": 19417,
+      "sha256": "3f5a6aabf25c191bd36895642f27c9ce0190cb52b68cc3b5b08f406738cee527"
+    },
+    {
+      "path": "verifiers/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verifiers/d5_swampland.py",
+      "bytes": 48851,
+      "sha256": "51c5c5965d16dd8a084166ef623ee289b1455d49acf5bbdab74f44fa5af06033"
+    },
+    {
+      "path": "verifiers/einstein_4d.py",
+      "bytes": 61803,
+      "sha256": "e1702e8e28b6431289460cfd2c55c8d87ad3f038e87dd9b1d4d221303a67dcd0"
+    },
+    {
+      "path": "verifiers/em_4d.py",
+      "bytes": 61599,
+      "sha256": "d558f630819e21e404faa5fda8e41762992bb5d4bb75d8c06b26ed903664928b"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 12366,
+      "sha256": "4e5003f5b21bd546808a964fa7a305fda01f399b31be71bdc1680a6d13fe7b9b"
+    }
+  ]
+}
