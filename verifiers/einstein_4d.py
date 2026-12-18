@@ -1330,7 +1330,7 @@ def verify_all(cert_dir=None, lean_mod_dir=None):
     c_sc, meta_sc = verify_scalar_4d_flat()
     verify_bkz_d4r4()
     verify_lean_sync(c_r3, meta_r3, c_r4, meta_r4, c_sc, meta_sc)
-    print("\nALL 5 INDEPENDENT ZERO-DEP VERIFICATION SUITES PASSED 100%!")
+    print("\nALL 5 INDEPENDENT ZERO-DEP 4D EINSTEIN & FLAT-SCALAR VERIFICATION SUITES PASSED 100%!")
     return {"r3": (c_r3, meta_r3), "r4": (c_r4, meta_r4), "sc": (c_sc, meta_sc)}
 
 

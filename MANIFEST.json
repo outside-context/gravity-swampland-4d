@@ -1,9 +1,10 @@
 {
   "schema": "whetstone-publication-manifest/v1",
-  "bundle": "gravity-swampland-4d-v5",
+  "bundle": "gravity-swampland-4d-v6",
   "title": "Unbounded-Spin Certificates for Gravitational Dispersion Relations and a Photon Helicity Obstruction",
   "author": "Whetstone Math",
   "contact": "whetstone@outside-context.dev",
+  "provenance": "Analytical derivations, exact-rational certificate search, Lean/Python verification code, and manuscript text were produced primarily by AI systems under human problem direction and oversight; every claim rests solely on the explicit proofs in paper/main.pdf and the reproducible certificates.",
   "date": "2026-12",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "lean_package": "EftGrav4D",
@@ -17,22 +18,32 @@
     "Quot.sound"
   ],
   "negative_suite_cases": 38,
-  "file_count": 41,
+  "file_count": 43,
   "files": [
     {
       "path": "BUILD_RECEIPT.log",
-      "bytes": 1732,
-      "sha256": "5c0d47f80fd6e61c81ba57c5374f14728676e695511fde3cd661a7f0d9dc22c4"
+      "bytes": 2068,
+      "sha256": "397b41bdb367f0572e262e90848211395767719bb414cf3013a4b567a813c67b"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "4951995b4467224c11bade2f4159f5fb3b102254ea2db810830410a7f0e1a1ec"
     },
     {
       "path": "README.md",
-      "bytes": 5497,
-      "sha256": "b7cc535135480abf0308b0c881b3b486713c0d1943b3656cc49efa19c84f1371"
+      "bytes": 7099,
+      "sha256": "2c625424cfc58ac079e7f949b880b1065249aa5c1722627570a5372a6f9f5b87"
     },
     {
       "path": "THEOREM_MAP.json",
-      "bytes": 10816,
-      "sha256": "9d880ca7f57b058a223c6753814ce0ac0e7647a25ae9d1dd8d0b381cbc15c38f"
+      "bytes": 15195,
+      "sha256": "a0b5338ee272f7cdbba2297d0065bf2ff19ef1ada204c847f497be2d57d06b22"
+    },
+    {
+      "path": "assets/overview.png",
+      "bytes": 137288,
+      "sha256": "cba55104c305217bd95a4f06b8c62365613a32ea9b34760fe5782637f467861d"
     },
     {
       "path": "certs/cert_em_f2wcausality.json",
@@ -73,6 +84,11 @@
       "path": "certs/lean_pkg_sharp_D5.json",
       "bytes": 119501,
       "sha256": "aaf35f38d5eac95d48cafda631fe6de1bed8b98023a7bc26d1eb227d08248522"
+    },
+    {
+      "path": "lean/EftGrav4D.lean",
+      "bytes": 420,
+      "sha256": "cc245ab783a790f7d2fdcc38e7673166ee0f0c8b910333f76d0159a0cc11ebe6"
     },
     {
       "path": "lean/EftGrav4D/AlgebraicTools.lean",
@@ -145,11 +161,6 @@
       "sha256": "3856759f1597d4592c6aa9911e6696e416aab1a80efe8022a7fc422159daa499"
     },
     {
-      "path": "lean/EftGrav4D.lean",
-      "bytes": 420,
-      "sha256": "cc245ab783a790f7d2fdcc38e7673166ee0f0c8b910333f76d0159a0cc11ebe6"
-    },
-    {
       "path": "lean/lake-manifest.json",
       "bytes": 141,
       "sha256": "23a9388c1ffb7776277dfbff41ce98462fdb234fd83289f074f6186fa7a29b1e"
@@ -186,13 +197,13 @@
     },
     {
       "path": "paper/main.pdf",
-      "bytes": 1001067,
-      "sha256": "b83b9b7f5128c181d88595a1e2e971511820a1649cbc64aae09c459ced7cdf98"
+      "bytes": 1025541,
+      "sha256": "8f7ad71f3282b2b746efb5ec32b0b04a2c98cd77d82f87803d1fede138853c7b"
     },
     {
       "path": "paper/main.tex",
-      "bytes": 161686,
-      "sha256": "7e2e376678fc8e81a4f8a2abd9d40b5457d4ddfc7d5dd6cbbc5d470cffab8e2d"
+      "bytes": 169664,
+      "sha256": "bf28b46e3a9bc93071086ef5bf2790dba3ce8c3b60f7385775f2de079d6a9ec9"
     },
     {
       "path": "test_verify_negative.py",
@@ -211,8 +222,8 @@
     },
     {
       "path": "verifiers/einstein_4d.py",
-      "bytes": 61803,
-      "sha256": "e1702e8e28b6431289460cfd2c55c8d87ad3f038e87dd9b1d4d221303a67dcd0"
+      "bytes": 61829,
+      "sha256": "679ed62359ae33a375ce1a24b17ff3fa8a84c9d40897f458dbcc20b7d08565ee"
     },
     {
       "path": "verifiers/em_4d.py",

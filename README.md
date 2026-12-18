@@ -1,43 +1,76 @@
 # Unbounded-Spin Certificates for Gravitational Dispersion Relations and a Photon Helicity Obstruction
 
-**Author:** Whetstone Math (`whetstone@outside-context.dev`)  
-**Date:** December 2026
+**Paper:** [paper/main.pdf](paper/main.pdf) (30 pp.) · **Verifiers:** Exact-Rational Python 3 + Zero-Dep Lean `v4.36.0` (134 audited decls, `0 sorry`) · **License:** MIT
 
-Companion verification archive (`gravity-swampland-4d-v5`) for the preprint *"Unbounded-Spin Certificates for Gravitational Dispersion Relations and a Photon Helicity Obstruction"*.
+This archive establishes an uncut, remainder-free all-spin gravitational scalar positivity bound for every dimension $`D \ge 5`$, proves an exact $`B = 0`$ high-spin helicity obstruction for Einstein–Maxwell photon functionals (auditing HMRV Table 2), and provides exact-rational cone-certified 4D flat-space dispersion identities. All finite algebraic and Bernstein certificates are independently verified in exact `fractions.Fraction` arithmetic and a zero-dependency Lean `v4.36.0` package.
 
-## Contents
+> **Scope Note on Archive Name (`gravity-swampland-4d-v6`):** The cleanest remainder-free theorem in this paper is the uncut all-$`D \ge 5`$ scalar bound (Theorem 3.1), whereas the 4D flat-space results (Theorems 4.4 and 5.1) are cone-certified dispersion identities retaining an explicit uncontrolled excluded-tail remainder $`E_{\mathrm{IR}}(p_{\min})`$.
 
-- `paper/main.tex`, `paper/main.pdf`: Standalone 29-page preprint (compiled in UTC; 0 LaTeX warnings, 0 overfull/underfull hboxes), containing full analytical proofs (Section 2 and Appendix A), the explicit three-layer trust boundary and compositional interface signatures (Appendix B), and all certified rational smearing polynomials, summary regional constants including $\varepsilon_{\mathrm{III}}$ and $D = 5$ Region III box specifications, and exact rational bounds (Section 3 and Appendix C), plus `paper/figs/fig{1..3}_*.pdf` (reproducible via `TZ=UTC python3 paper/generate_figs.py`).
-- `THEOREM_MAP.json`: Machine-readable index mapping every theorem, remark, and equation in `paper/main.pdf` to its Lean module, declaration name, compositional interface (explicitly distinguishing uncut $D \ge 5$ vs. $\EIR = 0$ cone-restricted 4D Lean interfaces), JSON certificate, and verifier entrypoint.
-- `lean/`: Zero-dependency Lean `v4.36.0` algebraic and Bernstein certificate library (`EftGrav4D`, 15 Lean files: root `EftGrav4D.lean`, 13 library modules, and `AxiomAudit.lean`; 10,198 LOC total; 134 audited headline declarations verified present via `env.contains`; 1,715 public `EftGrav4D.*` declarations; 0 `sorry`; 0 `native_decide`; strictly standard axioms `[propext, Classical.choice, Quot.sound]`):
-  - Core engine: `Kernel.lean`, `AlgebraicTools.lean`, `AnalyticCore4D.lean`, `AnalyticCoreEM4D.lean`, `AxiomAudit.lean`.
-  - All-$D \ge 5$ sharp certificate & auxiliary positive-definite baselines: `SharpAllSpinD5.lean`, `GlobalPDBaseline.lean`, `Dim4IRBound.lean`.
-  - Four-dimensional Einstein–Maxwell $F^4$ and $F^2 W$ cone inequalities: `EMGlobalWGC.lean`, `EMMixedWGC.lean`, `EMF2WCausality.lean`.
-  - Pure four-dimensional Einstein ($R^3, R^4, D^4 R^4$) & flat-space gravitational scalar inequalities: `PureGravR3.lean`, `PureGravR4.lean`, `Scalar4DFlat.lean`.
-- `certs/`: All 8 exact-rational JSON certificates (`lean_pkg_sharp_D5.json`, `lean_pkg_dim4_ir.json`, `cert_em_globalwgc.json`, `cert_em_mixedwgc.json`, `cert_em_f2wcausality.json`, `cert_pure_grav_r3.json`, `cert_pure_grav_r4.json`, `cert_scalar_4d_flat.json`).
-- `verify.py` and `verifiers/`: Independent zero-dependency Python 3 standard-library exact-rational verifier (`python3 -B -O`-safe, strict JSON parsing rejecting duplicate keys/NaN/Inf, zero bare `assert`s, pure-integer cube roots, zero floating-point decision gates) reconstructing every target polynomial, forward floor, Region II box supremum, cutoff constant, derived $\varepsilon_{\max}$, pole constant $C_{\mathrm{pole}}$, and downward-rounded $M b_{\max}$ floor, checking directed-rounding decimal corollaries (including all six $\ln(M b_{\max})$ conversions via exact rational logarithm brackets), symbolic $\mathbb{Z}[X]$ BKZ all-spin factorizations, the CHMRSD $D = 5$ primal–dual LP vertex, the exact $W_{5,t}(p)$ two-term decomposition, comment-stripped declaration-level textual JSON↔Lean synchronization across all 8 JSON-backed Lean modules, the HMRV Table 2 exact-`Fraction` audit, and the 7 HMRV Table 3 partial-UV normalization sanity checks.
-- `test_verify_negative.py`: 38-case targeted adversarial corruption suite enforcing a specific expected error message on every fault injection (including directed-rounding $\ln(M b_{\max})$ tamper rejection).
-- `BUILD_RECEIPT.log`: Clean-directory `lake build`, `AxiomAudit.lean`, `verify.py`, `test_verify_negative.py`, and `pdflatex` verification receipt.
-- `MANIFEST.json` & `SHA256SUMS.txt`: Bundle file manifest and cryptographic SHA-256 checksums.
+![All-D>=5 uncut Region II closure and Pure 4D Einstein cone region](assets/overview.png)
+**Figure 1** ([paper/main.pdf](paper/main.pdf)): (a) All-$`D \ge 5`$ uncut Region II closure via exact degree-15 rational smearing ($`g_2 M^2 / (8\pi G_N) > -31.3296`$, 900 boxes strictly below threshold $`b_0 = 27`$); (b) certified pure 4D Einstein $`(R^3, R^4)`$ cone region on the $`E_{\mathrm{IR}} = 0`$ slice.
 
-## Verification Scope and Trust Boundary
+## Main Results
 
-- **Lean `v4.36.0` kernel** checks all reusable ring-level algebraic lemmas over `OrderedCommRing R`, exact rational inequalities (Wallis, Rodrigues, Sonin–Pólya bump, universal $K_{\mathrm{rem1}}^{(0)} = 4/3$, split-domain tails), and all concrete integer-scaled 1D/2D Bernstein certificates (`Q.Valid` enforces strictly positive denominators so rational comparisons reduce soundly to integer cross-multiplication; the six 4D `CompositionalInterface` records formalize the cone-restricted $E_{\mathrm{IR}} = 0$ ring rearrangement).
-- **`verify.py`** independently reconstructs every certificate polynomial and constant in exact `fractions.Fraction` arithmetic and verifies declaration-level numeric synchronization between `certs/*.json` and `lean/EftGrav4D/*.lean`.
-- **Classical analysis on paper** (Section 2 and Appendix A) bridges the physical partial-wave kernels under Hypotheses A1–A5 to the algebraic certificates; all four-dimensional flat-space EFT inequalities explicitly retain the dimensionless excluded $b > b_{\max}(p_{\min})$ spectral remainder $E_{\mathrm{IR}}(p_{\min})$.
+| Result | Summary | Reference |
+|---|---|---|
+| **All-$`D \ge 5`$ uncut scalar bound** | Without spin cutoff, IR cutoff, or excluded-tail remainder, an explicit degree-15 rational smearing proves $`g_2 M^2 / (8\pi G_N) > -31.3296`$ for all $`D \ge 5`$, all even spins $`J \in 2\mathbb{N}`$, and all $`m \ge M`$ (under tree-level Hypotheses A1–A4; $`1.75\times`$ CHMRSD's finite-LP $`-17.89`$). | Thm. 3.1 |
+| **Einstein–Maxwell $`B = 0`$ obstruction** | Any compactly supported two-kernel photon functional nonnegative across all spins in both helicity channels must satisfy $`B_1(t) \ge 0 \ge B_2(t)`$ on $`(0,1)`$, forcing $`B = \int_0^r \tilde{\phi}_0(p)p^4\,dp = 0`$ and $`\int_0^r \tilde{\phi}_0(p)p^6\,dp \ge 0`$. | Thm. 4.1, Cor. 4.2 |
+| **HMRV Table 2 audit** | All five printed witnesses in HMRV Table 2 have $`\lvert B \rvert \in [2.29\times 10^{-6}, 1.36\times 10^{-4}]`$ ($`11\times`$–$`690\times`$ above 4-decimal rounding), turning negative on $`\ell \le 40`$ under the printed sign or outside $`B_{\max} = 40`$ under the flipped sign (without invalidating HMRV's separate higher-order exclusion plots). | §4.2 |
+| **4D cone-certified dispersion identities** | Certifies positivity for 4D Einstein–Maxwell ($`F^4, F^2 W`$), pure 4D Einstein ($`R^3, R^4, D^4 R^4`$), and flat-space scalar scattering on mass–spin cones $`b = (2J+1)/m \le b_{\max}(p_{\min})`$ for $`\ln(M/p_{\min}) \gtrsim 6.6\text{--}10.8`$, retaining $`E_{\mathrm{IR}}(p_{\min})`$ explicitly. | Thms. 4.4, 5.1, Rem. 5.3 |
 
-## Quick Verification
+The universal all-$`D \ge 5`$ uncut gravitational scalar bound and exact Einstein–Maxwell obstruction read:
+
+```math
+\frac{g_2 M^2}{8\pi G_N} > -31.3296 \quad (\forall\, D \ge 5,\; J \in 2\mathbb{N},\; m \ge M), \qquad B = \int_0^r \tilde{\phi}_0(p)\,p^4\,dp = 0.
+```
+
+See [THEOREM_MAP.json](THEOREM_MAP.json) for the full theorem-to-certificate index and Appendix B of [paper/main.pdf](paper/main.pdf) for compositional interfaces.
+
+## Quick Start / Reproduce
+
+Requires Python 3 (standard library only; zero third-party packages) and `elan` / Lean `v4.36.0` (zero external Lean dependencies).
 
 ```bash
-# 1. Verify cryptographic integrity
+# 1. Verify bundle checksums
 sha256sum -c SHA256SUMS.txt
 
-# 2. Run unified zero-dependency exact-rational Python verifier (safe under -B -O)
+# 2. Run zero-dependency exact-rational verifier & 38-case adversarial corruption suite
 python3 -B -O verify.py
-
-# 3. Run 38-case targeted adversarial corruption suite
 python3 -B -O test_verify_negative.py
 
-# 4. Build zero-dependency Lean v4.36.0 package & run transitive axiom audit
+# 3. Build zero-dependency Lean v4.36.0 algebraic certificate package & axiom audit
 cd lean && lake build
 ```
+
+Expected outcome (recorded in [BUILD_RECEIPT.log](BUILD_RECEIPT.log)): `verify.py` certifies all 8 exact-rational JSON certificates and JSON-to-Lean literal sync; `test_verify_negative.py` rejects `38/38` corruption attacks; `lake build` passes the compile-time axiom gate on 134 designated declarations (`1,715` public declarations) with `0 sorry` and `0 native_decide`.
+
+## Repository Layout
+
+- `paper/main.tex`, `paper/main.pdf`, `paper/figs/fig{1..3}_*.pdf` — 30-page manuscript, 3 vector PDF figures, and `paper/generate_figs.py`.
+- `assets/overview.png` — Preview rendering of Figure 1 (`paper/figs/fig1_d5_and_einstein4d.pdf`).
+- `lean/` — Zero-dependency Lean `v4.36.0` package `EftGrav4D` (15 `.lean` files, 10,198 LOC, `AxiomAudit.lean`).
+- `certs/` — All 8 exact-rational JSON certificates (all-$`D \ge 5`$, 4D Einstein–Maxwell, pure 4D Einstein, 4D flat scalar).
+- `verify.py`, `verifiers/`, `test_verify_negative.py` — Pure-stdlib exact-rational verifier (`-B -O`-safe) and 38-case corruption suite.
+- `THEOREM_MAP.json`, `BUILD_RECEIPT.log`, `MANIFEST.json`, `SHA256SUMS.txt` — Theorem map, build receipt, inventory, and checksums.
+
+## Verification Scope & Trust Boundary
+
+- **Lean `v4.36.0` kernel (`EftGrav4D`, algebraic checker):** Checks `OrderedCommRing R` lemmas, exact rational bounds (Wallis, Rodrigues, Sonin–Pólya, $`K_{\mathrm{rem1}}^{(0)} = 4/3`$), integer-scaled 1D/2D Bernstein certificates, and cleared-denominator rearrangements conditional on `CompositionalInterface` records (in 4D, the cone-restricted $`E_{\mathrm{IR}} = 0`$ step). **Lean does not formalize real analysis, orthogonal-polynomial asymptotics, or physical dispersion relations.**
+- **Exact-rational Python verifier (`verify.py`, `verifiers/`):** Independently reconstructs every polynomial, box supremum, cutoff constant, HMRV Table 2 audit, and declaration-level `certs/*.json` ↔ `lean/EftGrav4D/*.lean` numeric synchronization in exact `fractions.Fraction` arithmetic.
+- **Classical analysis on paper (Section 2 & Appendix A):** Connects physical partial-wave kernels under Hypotheses A1–A5 to the finite algebraic certificates, with all 4D identities retaining $`E_{\mathrm{IR}}(p_{\min})`$ explicitly. See [THEOREM_MAP.json](THEOREM_MAP.json).
+
+## Citation & Provenance
+
+```bibtex
+@misc{whetstone2026gravityswampland,
+  author = {Whetstone Math},
+  title  = {Unbounded-Spin Certificates for Gravitational Dispersion Relations and a Photon Helicity Obstruction},
+  year   = {2026},
+  month  = dec,
+  note   = {Companion archive gravity-swampland-4d-v6; contact: whetstone@outside-context.dev}
+}
+```
+
+**Authorship and AI Assistance:** Analytical derivations, exact-rational certificate search, Lean/Python verification code, and manuscript text were produced primarily by AI systems under human problem direction and oversight. Every mathematical claim in this archive stands solely on the explicit proofs in [paper/main.pdf](paper/main.pdf), the independent exact-rational verifier `verify.py`, and the machine-checked Lean algebraic certificates.
+
+Released under the MIT License.

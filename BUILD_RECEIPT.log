@@ -1,16 +1,16 @@
-=== CLEAN BUILD & VERIFICATION RECEIPT (gravity-swampland-4d-v5) ===
-Date (UTC): 2026-12-16
+=== CLEAN BUILD & VERIFICATION RECEIPT (gravity-swampland-4d-v6) ===
+Date (UTC): 2026-12-17
 Lean Toolchain: leanprover/lean4:v4.36.0
-Package: EftGrav4D (15 Lean files, 10,198 LOC, zero external dependencies)
+Package: EftGrav4D (15 Lean files, 10,198 LOC, zero external dependencies; algebraic & Bernstein certificate checker)
 
-[1] Clean-directory Lean build (`lake build`):
+[1] Clean-directory Lean build (`lake build`, `.lake` removed afterward):
   Build completed successfully (32 jobs).
   info: EftGrav4D/AxiomAudit.lean:28:0: [AXIOM GATE PASSED] All 134 audited theorems + ALL 1715 EftGrav4D.* declarations verified: 0 sorry, 0 native_decide, strictly standard axioms.
 
 [2] Independent Python 3 standard-library exact-rational verifier (`python3 -B -O verify.py`):
-  Track I  (All-D >= 5 sharp certificate + auxiliary D=4 model IR + global PD W_{5,t} Taylor + CHMRSD D=5 LP + Lean sync): PASS
-  Track II (Pure 4D Einstein R^3, R^4, BKZ D^4 R^4, Flat 4D Scalar g_2 + AnalyticCore4D universal K_rem1^(0) sync + Lean sync): PASS
-  Track III (4D Einstein-Maxwell GlobalWGC, MixedWGC, F2WCausality + 7 HMRV Table 3 UV sanity checks + HMRV Table 2 exact-Fraction audit + Lean sync): PASS
+  All-D >= 5 sharp certificate + auxiliary D=4 model IR + global PD W_{5,t} Taylor + CHMRSD D=5 LP + Lean sync: PASS
+  Pure 4D Einstein R^3, R^4, BKZ D^4 R^4, Flat 4D Scalar g_2 + AnalyticCore4D universal K_rem1^(0) sync + Lean sync: PASS
+  4D Einstein-Maxwell GlobalWGC, MixedWGC, F2WCausality + 7 HMRV Table 3 UV sanity checks + HMRV Table 2 exact-Fraction audit + Lean sync: PASS
   Directed-Rounding Corollary Audit (all headline ln(M/p_min) & all 6 ln(M b_max) decimal inequalities, all 6 derived eps_max & M*b_max floors, all 3 EM delta_A ceilings, HMRV rounding bounds): PASS
   Exit code: 0
 
@@ -18,9 +18,12 @@ Package: EftGrav4D (15 Lean files, 10,198 LOC, zero external dependencies)
   Targeted negative-mutation suite summary: 38/38 attacks deterministically REJECTED by their intended validation branch.
   Exit code: 0
 
-[4] Manuscript compilation (`TZ=UTC pdflatex -interaction=nonstopmode -halt-on-error main.tex`, 3 passes):
-  Pages: 29
+[4] Manuscript compilation (`TZ=UTC SOURCE_DATE_EPOCH=0 pdflatex -interaction=nonstopmode -halt-on-error main.tex`, 3 passes):
+  Pages: 30
   LaTeX warnings: 0
   Undefined references/citations: 0
   Overfull/underfull hboxes: 0
   Figures: 3 (fig1_d5_and_einstein4d.pdf, fig2_highspin_obstruction.pdf, fig3_em_cone_bounds.pdf)
+
+[5] Bibliography verification (`verify_arxiv_bib.py` on `paper/main.tex`):
+  36 arXiv citations checked (100% title overlap), 0 real mismatches (4 LaTeX-diacritic transliteration false positives for Mazac/Haring); 7 non-arXiv entries (books/classic papers/self-hosted preprint).
